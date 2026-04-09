@@ -5,8 +5,8 @@ A hands-on demo of the [Kubernetes Agent Sandbox](https://github.com/kubernetes-
 Runs entirely on your local Mac using [kind](https://kind.sigs.k8s.io/) (Kubernetes in Docker). No cloud account needed.
 
 **Companion blog posts:**
-- [Medium: Running AI Agents on Kubernetes — A Deep Dive](#) *(link after publish)*
-- [LinkedIn post](#) *(link after publish)*
+- [Medium: Running AI Agents on Kubernetes — A Deep Dive](#) *(coming soon)*
+- [LinkedIn post](#) *(coming soon)*
 
 ---
 
