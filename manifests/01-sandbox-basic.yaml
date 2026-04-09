@@ -1,0 +1,19 @@
+apiVersion: agents.x-k8s.io/v1alpha1
+kind: Sandbox
+metadata:
+  name: my-first-sandbox
+  namespace: default
+spec:
+  podTemplate:
+    spec:
+      containers:
+      - name: sandbox
+        image: python:3.11-slim
+        command: ["python3", "-c", "import time; print('Sandbox ready'); time.sleep(3600)"]
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"

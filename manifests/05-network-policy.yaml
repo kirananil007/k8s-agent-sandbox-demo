@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sandbox-isolation
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      agents.x-k8s.io/sandbox: "true"
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  # Only allow traffic from the sandbox-router (the agent SDK gateway)
+  - from:
+    - podSelector:
+        matchLabels:
+          app: sandbox-router
+  egress:
+  # Allow DNS resolution
+  - ports:
+    - port: 53
+      protocol: UDP
+  # Allow outbound HTTPS (for pip installs, API calls)
+  - ports:
+    - port: 443
+      protocol: TCP
